@@ -1,14 +1,19 @@
+
 name: Validate Code
-on: workflow_dispatch
+
+on:
+  workflow_dispatch:
+
 jobs:
-    validate-code:
-        runs-on: ubuntu-latest
-        steps:
-            - name: get-repo-code
-              uses: actions/checkout@v4
+  validate-code:
+    runs-on: ubuntu-latest
 
-            - name: Validate html file
-              run: test -f index.html
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
-            - name: Validate js file
-              run: test -f script.js
+      - name: Validate html file
+        run: test -f index.html
+
+      - name: Validate js file
+        run: test -f script.js
